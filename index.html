@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Chamados</title>
+    <link rel="stylesheet" href="./styles/styles.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+    <link rel="icon" type="image/svg+xml" href="assets/avatars/icon.png">
+  </head>
+  <body>
+    <section class="login-screen" id="loginScreen">
+      <div class="login-card">
+        <div class="login-card-header">
+          <img class="eyebrow" src="./assets/avatars/icon.png" alt="Icone do sistema">
+          <h1>Ticket Flow</h1>
+          <p class="login-helper">Use Maria ou Joao com a senha 1234.</p>
+        </div>
+
+        <form id="loginForm" class="login-form">
+          <label class="form-field">
+            <span>Nome de usuário</span>
+            <input type="text" id="loginUsername" placeholder="Ex: Maria" required />
+          </label>
+
+          <label class="form-field">
+            <span>Senha</span>
+            <input type="password" id="loginPassword" placeholder="Digite sua senha" required />
+          </label>
+
+          <p class="form-feedback hidden" id="loginFeedback"></p>
+
+          <button type="submit" class="primary-button login-submit-button">
+            Entrar
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <div class="app-shell hidden" id="appShell">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="brand-button" id="goDashboardButton" type="button">
+            <span class="brand-mark"></span>
+            <span class="brand">Ticket Flow</span>
+          </button>
+        </div>
+
+        <div class="topbar-right">
+          <button class="icon-button" id="notificationsButton" aria-label="Notificações">
+            <i class="fa-solid fa-bell"></i>
+          </button>
+
+          <button class="icon-button" id="themeButton" aria-label="Alternar tema">
+            <i class="fa-solid fa-moon"></i>
+          </button>
+
+          <button class="icon-button" id="settingsButton" aria-label="Configurações">
+            <i class="fa-solid fa-gear"></i>
+          </button>
+
+          <button class="profile-button" id="profileButton" aria-label="Perfil do usuário" type="button">
+            <img id="topbarAvatar" src="./assets/avatars/1.png" alt="Avatar do usuário" />
+            <span id="topbarUserName">Maria</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="main-content">
+        <section class="app-page" id="dashboardPage">
+          <section class="page-header">
+            <div>
+              <h2>Tickets</h2>
+            </div>
+          </section>
+
+          <section class="quick-stats">
+            <article class="stat-card">
+              <div class="stat-card-icon">
+                <i class="fa-solid fa-folder-open"></i>
+              </div>
+              <div class="stat-card-content">
+                <span class="stat-label">Chamados em aberto</span>
+                <strong class="stat-value" id="openTicketsCount">0</strong>
+              </div>
+            </article>
+
+            <article class="stat-card">
+              <div class="stat-card-icon urgent-icon">
+                <i class="fa-solid fa-triangle-exclamation"></i>
+              </div>
+              <div class="stat-card-content">
+                <span class="stat-label">Chamados mais urgentes</span>
+                <strong class="stat-value" id="urgentTicketsCount">0</strong>
+              </div>
+            </article>
+          </section>
+
+          <section class="content-area">
+            <div class="card">
+              <div class="section-header">
+                <div>
+                  <p class="section-eyebrow">Os chamados não possuem API, são apenas para exemplo</p>
+                  <h3>Chamados recentes</h3>
+                </div>
+
+                <button class="primary-button" id="openCreateTicketModalButton" type="button">
+                  <i class="fa-solid fa-plus"></i>
+                  Novo chamado
+                </button>
+              </div>
+
+              <div class="toolbar">
+                <div class="search-field">
+                  <i class="fa-solid fa-magnifying-glass"></i>
+                  <input
+                    type="text"
+                    id="searchInput"
+                    placeholder="Buscar por título, solicitante, categoria ou responsável"
+                  />
+                </div>
+              </div>
+
+              <div class="tickets-list-wrapper" id="ticketsListWrapper">
+                <div class="tickets-list" id="ticketsList"></div>
+              </div>
+            </div>
+          </section>
+        </section>
+
+        <section class="app-page hidden" id="profilePage">
+          <section class="page-header page-header-profile">
+            <div>
+              <h2>Dados do usuário</h2>
+            </div>
+
+            <button class="primary-button" id="toggleProfileEditButton" type="button">
+              <i class="fa-solid fa-pen"></i>
+              Editar perfil
+            </button>
+          </section>
+
+          <section class="profile-layout">
+            <article class="card profile-card">
+              <div class="profile-card-header">
+                <img id="profileAvatarPreview" class="profile-avatar-large" src="./assets/avatars/1.png" alt="Avatar selecionado" />
+                <div>
+                  <h3 id="profileHeadlineName">Maria</h3>
+                  <p id="profileHeadlineRole">Analista de suporte</p>
+                </div>
+              </div>
+
+              <form id="profileForm" class="profile-form">
+                <label class="form-field">
+                  <span>Nome</span>
+                  <input type="text" id="profileNameInput" disabled />
+                </label>
+
+                <label class="form-field">
+                  <span>Cargo</span>
+                  <input type="text" id="profileRoleInput" disabled />
+                </label>
+
+                <label class="form-field">
+                  <span>Data de nascimento</span>
+                  <input type="text" id="profileBirthDateInput" disabled />
+                </label>
+
+                <label class="form-field form-field-full">
+                  <span>E-mail</span>
+                  <input type="email" id="profileEmailInput" disabled />
+                </label>
+
+                <div class="profile-gallery-block">
+                  <div class="profile-gallery-header">
+                    <h4>Avatares</h4>
+                    <p>Escolha uma imagem para o perfil.</p>
+                  </div>
+                  <div class="avatar-gallery" id="avatarGallery"></div>
+                </div>
+
+                <div class="form-actions hidden" id="profileFormActions">
+                  <button type="button" class="secondary-button" id="cancelProfileEditButton">
+                    Cancelar
+                  </button>
+                  <button type="submit" class="primary-button">Salvar alterações</button>
+                </div>
+              </form>
+            </article>
+          </section>
+        </section>
+      </main>
+    </div>
+
+    <div class="modal-overlay hidden" id="notificationsModal">
+      <div class="modal">
+        <div class="modal-header">
+          <h3>Notificações</h3>
+          <button class="close-button" data-close="notificationsModal" type="button">✕</button>
+        </div>
+        <div class="modal-body">
+          <div class="notification-list" id="notificationList"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal-overlay hidden" id="settingsModal">
+      <div class="modal">
+        <div class="modal-header">
+          <h3>Configurações</h3>
+          <button class="close-button" data-close="settingsModal" type="button">✕</button>
+        </div>
+        <div class="modal-body">
+          <button class="settings-action" id="settingsProfileButton" type="button">
+            <i class="fa-solid fa-user"></i>
+            Ir para perfil
+          </button>
+
+          <button class="settings-action logout-button" id="logoutButton" type="button">
+            <i class="fa-solid fa-right-from-bracket"></i>
+            Sair do sistema
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal-overlay hidden" id="createTicketModal">
+      <div class="modal modal-large">
+        <div class="modal-header">
+          <h3>Criar chamado</h3>
+          <button class="close-button" data-close="createTicketModal" type="button">✕</button>
+        </div>
+
+        <div class="modal-body">
+          <form id="createTicketForm" class="ticket-form">
+            <div class="form-grid">
+              <label class="form-field">
+                <span>Solicitante</span>
+                <select id="createRequesterInput" required></select>
+              </label>
+
+              <label class="form-field">
+                <span>Responsável</span>
+                <select id="createAssigneeInput" required></select>
+              </label>
+
+              <label class="form-field form-field-full">
+                <span>Assunto</span>
+                <input type="text" id="createSubjectInput" required />
+              </label>
+
+              <label class="form-field">
+                <span>Categoria</span>
+                <input type="text" id="createCategoryInput" required />
+              </label>
+
+              <label class="form-field">
+                <span>Status</span>
+                <select id="createStatusInput" required>
+                  <option value="open">Aberto</option>
+                  <option value="in_progress">Em andamento</option>
+                  <option value="resolved">Resolvido</option>
+                </select>
+              </label>
+
+              <label class="form-field">
+                <span>Prioridade</span>
+                <select id="createPriorityInput" required>
+                  <option value="low">Baixa</option>
+                  <option value="medium">Média</option>
+                  <option value="high">Alta</option>
+                </select>
+              </label>
+
+              <label class="form-field">
+                <span>Prazo</span>
+                <input type="date" id="createDueDateInput" required />
+              </label>
+
+              <label class="form-field form-field-full">
+                <span>Descrição</span>
+                <textarea id="createDescriptionInput" rows="4" required></textarea>
+              </label>
+            </div>
+
+            <div class="form-actions">
+              <button type="button" class="secondary-button" data-close="createTicketModal">
+                Cancelar
+              </button>
+              <button type="submit" class="primary-button">Salvar chamado</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal-overlay hidden" id="editTicketModal">
+      <div class="modal modal-large">
+        <div class="modal-header">
+          <h3>Editar chamado</h3>
+          <button class="close-button" data-close="editTicketModal" type="button">✕</button>
+        </div>
+
+        <div class="modal-body">
+          <form id="editTicketForm" class="ticket-form">
+            <input type="hidden" id="editTicketIdInput" />
+
+            <div class="form-grid">
+              <label class="form-field">
+                <span>Solicitante</span>
+                <select id="editRequesterInput" required></select>
+              </label>
+
+              <label class="form-field">
+                <span>Responsável</span>
+                <select id="editAssigneeInput" required></select>
+              </label>
+
+              <label class="form-field form-field-full">
+                <span>Assunto</span>
+                <input type="text" id="editSubjectInput" required />
+              </label>
+
+              <label class="form-field">
+                <span>Categoria</span>
+                <input type="text" id="editCategoryInput" required />
+              </label>
+
+              <label class="form-field">
+                <span>Status</span>
+                <select id="editStatusInput" required>
+                  <option value="open">Aberto</option>
+                  <option value="in_progress">Em andamento</option>
+                  <option value="resolved">Resolvido</option>
+                </select>
+              </label>
+
+              <label class="form-field">
+                <span>Prioridade</span>
+                <select id="editPriorityInput" required>
+                  <option value="low">Baixa</option>
+                  <option value="medium">Média</option>
+                  <option value="high">Alta</option>
+                </select>
+              </label>
+
+              <label class="form-field">
+                <span>Prazo</span>
+                <input type="date" id="editDueDateInput" required />
+              </label>
+
+              <label class="form-field form-field-full">
+                <span>Descrição</span>
+                <textarea id="editDescriptionInput" rows="4" required></textarea>
+              </label>
+            </div>
+
+            <div class="form-actions">
+              <button type="button" class="secondary-button" data-close="editTicketModal">
+                Cancelar
+              </button>
+              <button type="submit" class="primary-button">Atualizar chamado</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <script src="./scripts/tickets.js"></script>
+    <script src="./scripts/layout.js"></script>
+    <script src="./scripts/main.js"></script>
+  </body>
+</html>
